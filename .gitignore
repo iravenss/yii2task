@@ -1,0 +1,22 @@
+.env
+.idea/
+.vscode/
+*.log
+
+# Yii2 Advanced
+/vendor/
+/backend/runtime/*
+!/backend/runtime/.gitkeep
+/backend/web/assets/*
+!/backend/web/assets/.gitkeep
+/frontend/runtime/*
+!/frontend/runtime/.gitkeep
+/frontend/web/assets/*
+!/frontend/web/assets/.gitkeep
+/frontend/web/uploads/*
+!/frontend/web/uploads/covers/.gitignore
+/console/runtime/*
+!/console/runtime/.gitkeep
+
+# Legacy Basic (архив)
+/app_basic_legacy/
