@@ -14,7 +14,13 @@
 
 1. Клонировать репозиторий (без каталога `vendor` — он ставится через Composer).
 
-2. Скопировать окружение и при необходимости поправить доступ к БД:
+2. Сгенерировать локальные конфиги из шаблона **Development** (файлы `*-local.php` не хранятся в git):
+
+   ```bash
+   php init --env=Development --overwrite=All
+   ```
+
+3. Скопировать окружение и при необходимости поправить доступ к БД:
 
    ```bash
    cp .env.example .env
@@ -22,13 +28,13 @@
 
    Для MySQL на хосте с портом из `.env` (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) значения должны совпадать с реальным инстансом.
 
-3. Установить зависимости:
+4. Установить зависимости:
 
    ```bash
    composer install
    ```
 
-4. Применить миграции:
+5. Применить миграции:
 
    ```bash
    php yii migrate/up --interactive=0
@@ -40,7 +46,7 @@
    DB_HOST=127.0.0.1 DB_PORT=33060 DB_USER=yii2 DB_PASSWORD=yii2 DB_NAME=yii2advanced php yii migrate/up --interactive=0
    ```
 
-5. Веб-корень фронтенда: `frontend/web`. Пример встроенного сервера PHP:
+6. Веб-корень фронтенда: `frontend/web`. Пример встроенного сервера PHP:
 
    ```bash
    php -S 127.0.0.1:8080 -t frontend/web
@@ -52,6 +58,7 @@
 
 ```bash
 cp .env.example .env
+php init --env=Development --overwrite=All
 docker compose build
 docker compose up -d
 docker compose exec php composer install
